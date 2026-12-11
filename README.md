@@ -54,7 +54,7 @@ A identidade combina superfícies em creme e vinho com um fundo de vitrine que m
 | Efeito | Duração e aplicação |
 | --- | --- |
 | Entrada da página | `reveal-enter` anima opacidade e deslocamento vertical de 14 px em 650 ms, com atrasos de até 600 ms. A sequência começa no cabeçalho e segue pelos elementos da vitrine. |
-| Entrada das seções | `IntersectionObserver` acompanha os elementos da seção Sobre, da localização e do rodapé. O CSS aplica os atrasos de cada item ao entrar na área visível. |
+| Entrada das seções | `IntersectionObserver` acompanha os grupos da seção Sobre, da localização e do rodapé. O CSS aplica os atrasos de cada item ao entrar na área visível. |
 | Troca de sabor | O cookie atual permanece visível até a próxima imagem carregar. A nova imagem entra em 780 ms, o texto em 440 ms e a cor de fundo muda em 550 ms. |
 | Flutuação do cookie | Ciclo de 7 s, com movimento vertical de até 10 px e rotação leve. |
 | Fragmentos | Cada pedaço tem posição, ângulo e atraso próprios. A entrada dura 830 ms e os ciclos de flutuação alternam entre 6,8 s e 8,2 s. |
