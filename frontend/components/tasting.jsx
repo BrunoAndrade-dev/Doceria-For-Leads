@@ -50,7 +50,7 @@ function CookieFragments({ product }) {
 
 function CookieComposition({ product, active, priority, onLoad, onError }) {
   const mobileSources = [420, 720]
-    .map((width) => `/images/vitrine/${product.slug}-${width}.webp ${width}w`)
+    .map((width) => `/vitrine/${product.slug}-${width}.webp ${width}w`)
     .join(', ');
 
   return (
@@ -153,7 +153,7 @@ export default function Tasting() {
                   onClick={() => selectFlavor(itemIndex)}
                   aria-pressed={itemIndex === active}
                 >
-                  <span className="flavor-thumb"><Image src={item.photo} alt="" width={65} height={52} /></span>
+                  <span className="flavor-thumb"><Image src={item.thumbnail} alt="" width={65} height={52} /></span>
                   <span>{item.name}</span>
                 </button>
               ))}

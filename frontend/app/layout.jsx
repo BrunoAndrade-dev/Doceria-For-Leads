@@ -10,7 +10,6 @@ import './globals.css';
 export const metadata = {
   title: 'La Mia Dolce Vita | Cookies artesanais em São Luís',
   description: 'Conheça os cookies artesanais da La Mia Dolce Vita, em São Luís. Explore os sabores e acesse nosso cardápio para pedir.',
-  icons: { icon: '/images/logo.webp' },
 };
 
 export default function RootLayout({ children }) {

@@ -7,33 +7,33 @@ Landing page para uma doceria de cookies artesanais de São Luís, Maranhão. A 
 Use Node.js 20.9 ou superior e npm.
 
 ```bash
+cd frontend
 npm ci
 npm run dev
 ```
 
-Abra [localhost:3000](http://localhost:3000). Para verificar a compilação de produção, rode `npm run build`. O Next.js exporta o HTML e os arquivos estáticos para `out/`. O projeto usa o App Router e pode ser publicado na Vercel com o preset Next.js e a branch de produção `main`.
+Abra [localhost:3000](http://localhost:3000). Para verificar a compilação de produção, rode `npm run build`. O Next.js exporta o HTML e os arquivos estáticos para `frontend/out/`. O [vercel.json](vercel.json) define a instalação, a compilação e a saída a partir da raiz do repositório. A branch de produção é `main`.
 
 ## Estrutura da landing page
 
 | Seção | Comportamento |
 | --- | --- |
-| Cabeçalho | Logotipo, atalhos para Cookies, Sobre e Localização e botão de Cardápio. No celular, a navegação ocupa uma segunda linha. |
+| Cabeçalho | Marca tipográfica, atalhos para Cookies, Sobre e Localização e botão de Cardápio. No celular, a navegação ocupa uma segunda linha. |
 | Vitrine | Descrição, foto principal, seletor de sabores, seta para avançar em ciclo e botão para o cardápio. A troca acontece pelos controles da vitrine. |
-| Sobre | Texto da marca, retrato da equipe e foto menor da proprietária. |
+| Sobre | Apresentação da marca e da equipe em texto. |
 | Localização | Identificação da cidade e link para abrir a localização no Google Maps. |
 | Rodapé | Identidade da marca e acesso ao cardápio. |
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| [app/layout.jsx](app/layout.jsx) | Fontes locais, idioma e metadados do documento. |
-| [app/page.jsx](app/page.jsx) | Seções, navegação por âncoras e composição da página. |
-| [app/globals.css](app/globals.css) | Paleta, tipografia, layout responsivo, estados de foco e animações. |
-| [components/tasting.jsx](components/tasting.jsx) | Seleção do sabor, carregamento da imagem, fragmentos e pausa fora da tela. |
-| [components/reveal.jsx](components/reveal.jsx) | Entrada dos elementos das seções quando entram na área visível. |
-| [lib/products.js](lib/products.js) | Nomes, descrições, caminhos das imagens, paletas dos modelos e links. |
-| [public/images/vitrine/](public/images/vitrine/) | Imagens principais e folhas de sprites dos cookies. |
-| [public/images/](public/images/) | Miniaturas, logotipo e retratos da seção Sobre. |
-| [assets/modelos/](assets/modelos/) e [tools/](tools/) | Modelos GLB e ferramentas para edição no Blender. |
+| [frontend/app/layout.jsx](frontend/app/layout.jsx) | Fontes locais, idioma e metadados do documento. |
+| [frontend/app/page.jsx](frontend/app/page.jsx) | Seções, navegação por âncoras e composição da página. |
+| [frontend/app/globals.css](frontend/app/globals.css) | Paleta, tipografia, layout responsivo, estados de foco e animações. |
+| [frontend/components/tasting.jsx](frontend/components/tasting.jsx) | Seleção do sabor, carregamento da imagem, fragmentos e pausa fora da tela. |
+| [frontend/components/reveal.jsx](frontend/components/reveal.jsx) | Entrada dos elementos das seções quando entram na área visível. |
+| [frontend/lib/products.js](frontend/lib/products.js) | Nomes, descrições, caminhos das imagens, paletas dos modelos e links. |
+| [frontend/public/vitrine/](frontend/public/vitrine/) | Artes geradas dos cookies, miniaturas e folhas de sprites. |
+| [frontend/assets/modelos/](frontend/assets/modelos/) e [frontend/tools/](frontend/tools/) | Modelos GLB e ferramentas para edição no Blender. |
 
 ## Design system
 
@@ -63,13 +63,13 @@ A identidade combina superfícies em creme e vinho com um fundo de vitrine que m
 
 ## Geração e preparo das imagens dos cookies
 
-As composições da vitrine foram geradas a partir das fotos reais dos três sabores. O vídeo do Gemini serviu como referência para a apresentação do cookie partido com o recheio à mostra e os pedaços em suspensão.
+As composições da vitrine foram geradas com base nas referências dos três sabores. O site publica apenas as artes geradas dos cookies e suas variações. Fotos fornecidas pela La Mia, retratos e a imagem da marca ficam fora do código e do build atuais. O vídeo do Gemini serviu como referência para a apresentação do cookie partido com o recheio à mostra e os pedaços em suspensão.
 
 1. Parta da foto do sabor e descreva a cor da massa, o tipo de chocolate e a consistência do recheio. Peça uma fotografia de produto com fundo transparente, luz suave e textura nítida.
 2. Gere uma composição principal com duas metades suspensas na diagonal e o recheio visível entre elas. Reserve uma faixa separada na base da imagem para seis pedaços isolados de massa e chocolate, com espaços transparentes para recorte.
-3. Recorte o cookie e exporte como `<sabor>.webp` em [public/images/vitrine/](public/images/vitrine/). Gere também `<sabor>-420.webp` e `<sabor>-720.webp` para telas de até 740 px. Mantenha a transparência nas três versões.
+3. Recorte o cookie e exporte como `<sabor>.webp` em [frontend/public/vitrine/](frontend/public/vitrine/). Gere também `<sabor>-420.webp` e `<sabor>-720.webp` para telas de até 740 px. Mantenha a transparência nas três versões.
 4. Recorte os seis pedaços e centralize cada um em uma célula de 96 × 96 px. Reúna-os em uma folha WebP transparente de 576 × 96 px chamada `<sabor>-pedacos.webp`. O CSS escolhe a célula pela posição de fundo e anima cada instância separadamente.
-5. Use uma miniatura de 156 px de largura em [public/images/](public/images/). Cadastre os caminhos da composição, da folha de sprites e da miniatura em [lib/products.js](lib/products.js). As versões responsivas seguem o nome do `slug`.
+5. Gere uma miniatura `<sabor>-thumb.webp` com até 156 px a partir da arte gerada, na mesma pasta. Cadastre os caminhos da composição, da folha de sprites e da miniatura em [frontend/lib/products.js](frontend/lib/products.js). As versões responsivas seguem o nome do `slug`.
 
 | Sabor | Aparência da imagem |
 | --- | --- |
@@ -81,7 +81,7 @@ No primeiro carregamento, a vitrine solicita a composição e os fragmentos do R
 
 ## Modelos 3D e Blender
 
-Os modelos GLB podem ser editados separadamente da vitrine fotográfica. Para editar um modelo no Blender 4 ou superior, importe o GLB correspondente ou crie um arquivo `.blend` com câmeras frontal, lateral e traseira, iluminação e animação.
+Os modelos GLB podem ser editados separadamente da vitrine fotográfica. Na pasta `frontend/`, importe o GLB no Blender 4 ou superior ou crie um arquivo `.blend` com câmeras frontal, lateral e traseira, iluminação e animação.
 
 ```bash
 npm run models:export
