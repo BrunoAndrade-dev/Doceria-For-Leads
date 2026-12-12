@@ -68,9 +68,9 @@ h1, h2, p, figure { margin: 0; }
   font: italic 500 clamp(115px, 19.3vw, 317px)/.8 var(--display);
   letter-spacing: -.085em;
   pointer-events: none;
-  animation: title-enter .6s ease-out both;
+  animation: stage-word-fade .16s ease-out both;
 }
-@keyframes title-enter { from { transform: translateY(24px); opacity: 0; } }
+@keyframes stage-word-fade { from { opacity: 0; } }
 .stage-grid { display: grid; grid-template-columns: minmax(165px, 1fr) minmax(0, 1.85fr) minmax(150px, .8fr); column-gap: 2.2%; align-items: center; min-height: 0; }
 .tasting-copy { z-index: 1; }
 .eyebrow { font: 700 clamp(.66rem, .85vw, .76rem)/1.25 var(--body); letter-spacing: .18em; text-transform: uppercase; }

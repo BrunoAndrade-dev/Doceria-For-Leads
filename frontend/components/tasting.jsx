@@ -111,8 +111,8 @@ export default function Tasting() {
     <section id="cookies" className="tasting" aria-labelledby="tasting-title">
       <div className="stage" data-flavor={product.slug} ref={stageRef}>
         <div className="stage-wash" aria-hidden="true" />
-        <div className="stage-word" key={product.slug} aria-hidden="true">{product.backdrop}</div>
-        <CookieFragments key={product.slug} product={product} />
+        <div className="stage-word" key={`backdrop-${product.slug}`} aria-hidden="true">{product.backdrop}</div>
+        <CookieFragments key={`fragments-${product.slug}`} product={product} />
         <div className="stage-grid shell">
           <div className="tasting-copy">
             <h1 className="eyebrow" id="tasting-title">Cookies artesanais</h1>
