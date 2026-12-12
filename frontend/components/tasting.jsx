@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { menuUrl, products } from '../lib/products';
+import { products } from '../lib/products';
 
 const fragments = [
   { x: 6, y: 16, mobileX: 9, mobileY: 15, size: 43, sprite: 0, angle: -28, dx: -15, dy: -20, delay: 35 },
@@ -122,7 +122,7 @@ export default function Tasting() {
                 <p>{product.description}</p>
               </div>
             </div>
-            <a className="button light-button" href={menuUrl}>Ver cardápio <span aria-hidden="true">↗</span></a>
+            <a className="button light-button" href="#sabores">Ver sabores <span aria-hidden="true">→</span></a>
           </div>
           <div className="product-center">
             {products.map((item, itemIndex) => {
@@ -142,7 +142,7 @@ export default function Tasting() {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <div className="picker">
+          <div className="picker" id="sabores" tabIndex={-1}>
             <p className="eyebrow" id="picker-title">Escolha seu sabor</p>
             <div className="flavor-options" role="group" aria-labelledby="picker-title">
               {products.map((item, itemIndex) => (
@@ -162,7 +162,7 @@ export default function Tasting() {
         </div>
         <div className="stage-bottom shell">
           <div className="stage-progress" aria-hidden="true">{products.map((item, itemIndex) => <span key={item.slug} data-current={active === itemIndex} />)}</div>
-          <a href="#sobre">Conheça a La Mia <span aria-hidden="true">↓</span></a>
+          <a href="#sobre">Conheça o Forno Âmbar <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>

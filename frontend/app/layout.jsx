@@ -8,8 +8,9 @@ import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import './globals.css';
 
 export const metadata = {
-  title: 'La Mia Dolce Vita | Cookies artesanais em São Luís',
-  description: 'Conheça os cookies artesanais da La Mia Dolce Vita, em São Luís. Explore os sabores e acesse nosso cardápio para pedir.',
+  title: 'Forno Âmbar | Cookies artesanais',
+  description: 'Explore a vitrine de cookies artesanais do Forno Âmbar, uma doceria fictícia criada como projeto de portfólio.',
+  icons: { icon: '/forno-ambar/simbolo.png' },
 };
 
 export default function RootLayout({ children }) {

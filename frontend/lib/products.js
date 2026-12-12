@@ -1,6 +1,3 @@
-export const menuUrl = 'https://lamiadolcevita.menudino.com/';
-export const mapsUrl = 'https://maps.app.goo.gl/jnt33zVWMFyXSHB49';
-
 export const products = [
   {
     slug: 'red-velvet',

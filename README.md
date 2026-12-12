@@ -1,6 +1,6 @@
-# La Mia Dolce Vita
+# Forno Âmbar
 
-Landing page para uma doceria de cookies artesanais de São Luís, Maranhão. A vitrine apresenta Red Velvet com Ninho, Nutella e Brigadeiro e leva os visitantes ao cardápio de pedidos e à localização da loja.
+Landing page conceitual de portfólio para uma doceria fictícia de cookies artesanais. A vitrine interativa apresenta Red Velvet com Ninho, Nutella e Brigadeiro.
 
 ## Desenvolvimento local
 
@@ -18,11 +18,10 @@ Abra [localhost:3000](http://localhost:3000). Para verificar a compilação de p
 
 | Seção | Comportamento |
 | --- | --- |
-| Cabeçalho | Marca tipográfica, atalhos para Cookies, Sobre e Localização e botão de Cardápio. No celular, a navegação ocupa uma segunda linha. |
-| Vitrine | Descrição, foto principal, seletor de sabores, seta para avançar em ciclo e botão para o cardápio. A troca acontece pelos controles da vitrine. |
-| Sobre | Apresentação da marca e da equipe em texto. |
-| Localização | Identificação da cidade e link para abrir a localização no Google Maps. |
-| Rodapé | Identidade da marca e acesso ao cardápio. |
+| Cabeçalho | Símbolo da Forno Âmbar, atalhos para Cookies e Sobre e botão Ver sabores. No celular, a navegação ocupa uma segunda linha. |
+| Vitrine | Descrição, foto principal, seletor de sabores, seta para avançar em ciclo e atalho para o seletor. A troca acontece pelos controles da vitrine. |
+| Sobre | Apresentação da marca com uma única imagem ilustrativa de cookies de chocolate e uma caixa vinho. |
+| Rodapé | Logo, indicação de projeto conceitual e acesso aos sabores. |
 
 | Caminho | Responsabilidade |
 | --- | --- |
@@ -31,8 +30,9 @@ Abra [localhost:3000](http://localhost:3000). Para verificar a compilação de p
 | [frontend/app/globals.css](frontend/app/globals.css) | Paleta, tipografia, layout responsivo, estados de foco e animações. |
 | [frontend/components/tasting.jsx](frontend/components/tasting.jsx) | Seleção do sabor, carregamento da imagem, fragmentos e pausa fora da tela. |
 | [frontend/components/reveal.jsx](frontend/components/reveal.jsx) | Entrada dos elementos das seções quando entram na área visível. |
-| [frontend/lib/products.js](frontend/lib/products.js) | Nomes, descrições, caminhos das imagens, paletas dos modelos e links. |
+| [frontend/lib/products.js](frontend/lib/products.js) | Nomes, descrições, caminhos das imagens e paletas dos modelos. |
 | [frontend/public/vitrine/](frontend/public/vitrine/) | Artes geradas dos cookies, miniaturas e folhas de sprites. |
+| [frontend/public/forno-ambar/](frontend/public/forno-ambar/) | Logo, símbolo e imagem da seção Sobre. |
 | [frontend/assets/modelos/](frontend/assets/modelos/) e [frontend/tools/](frontend/tools/) | Modelos GLB e ferramentas para edição no Blender. |
 
 ## Design system
@@ -54,7 +54,7 @@ A identidade combina superfícies em creme e vinho com um fundo de vitrine que m
 | Efeito | Duração e aplicação |
 | --- | --- |
 | Entrada da página | `reveal-enter` anima opacidade e deslocamento vertical de 14 px em 650 ms, com atrasos de até 600 ms. A sequência começa no cabeçalho e segue pelos elementos da vitrine. |
-| Entrada das seções | `IntersectionObserver` acompanha os grupos da seção Sobre, da localização e do rodapé. O CSS aplica os atrasos de cada item ao entrar na área visível. |
+| Entrada das seções | `IntersectionObserver` acompanha os grupos da seção Sobre e do rodapé. O CSS aplica os atrasos de cada item ao entrar na área visível. |
 | Troca de sabor | O cookie atual permanece visível até a próxima imagem carregar. A nova imagem entra em 780 ms, o texto em 440 ms e a cor de fundo muda em 550 ms. |
 | Flutuação do cookie | Ciclo de 7 s, com movimento vertical de até 10 px e rotação leve. |
 | Fragmentos | Cada pedaço tem posição, ângulo e atraso próprios. A entrada dura 830 ms e os ciclos de flutuação alternam entre 6,8 s e 8,2 s. |
@@ -63,7 +63,7 @@ A identidade combina superfícies em creme e vinho com um fundo de vitrine que m
 
 ## Geração e preparo das imagens dos cookies
 
-As composições da vitrine foram geradas com base nas referências dos três sabores. O site publica apenas as artes geradas dos cookies e suas variações. Fotos fornecidas pela La Mia, retratos e a imagem da marca ficam fora do código e do build atuais. O vídeo do Gemini serviu como referência para a apresentação do cookie partido com o recheio à mostra e os pedaços em suspensão.
+As composições da vitrine foram geradas com base nas referências dos três sabores. A identidade da doceria fictícia usa uma logo própria e uma única imagem gerada para a seção Sobre. A vitrine usa artes geradas dos cookies e suas variações. O vídeo do Gemini serviu como referência para a apresentação do cookie partido com o recheio à mostra e os pedaços em suspensão.
 
 1. Parta da foto do sabor e descreva a cor da massa, o tipo de chocolate e a consistência do recheio. Peça uma fotografia de produto com fundo transparente, luz suave e textura nítida.
 2. Gere uma composição principal com duas metades suspensas na diagonal e o recheio visível entre elas. Reserve uma faixa separada na base da imagem para seis pedaços isolados de massa e chocolate, com espaços transparentes para recorte.
@@ -86,7 +86,7 @@ Os modelos GLB podem ser editados separadamente da vitrine fotográfica. Na past
 ```bash
 npm run models:export
 blender --background --python tools/blender_scene.py -- \
-  assets/modelos/red-velvet.glb /tmp/LaMia-RedVelvet.blend
+  assets/modelos/red-velvet.glb /tmp/FornoAmbar-RedVelvet.blend
 ```
 
 Use o frame 1 para o cookie inteiro e o frame 46 para o recheio à mostra.
